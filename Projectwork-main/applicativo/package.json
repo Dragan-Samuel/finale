@@ -1,0 +1,16 @@
+{
+  "name": "prenotazione-ristorante-app",
+  "version": "1.0.0",
+  "description": "Applicativo TypeScript per la prenotazione di tavoli al ristorante La Bella Vista",
+  "main": "index.html",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "author": "Studente",
+  "license": "MIT"
+}

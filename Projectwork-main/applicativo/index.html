@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicativo Iscrizione - LearnHub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <h1>LearnHub</h1>
+                <p>Sistema di Iscrizione Corsi</p>
+            </div>
+            <a href="../sito-web/iscrizione.html" class="back-link">? Torna al Sito</a>
+        </header>
+
+        <main class="app-main">
+            <section id="enrollment-form-section" class="form-section">
+                <h2>Iscriviti a un Corso</h2>
+                <p class="form-description">Compila il modulo per registrarti ai corsi disponibili. Verificheremo che il corso sia adatto alla tua eta e che il numero di moduli sia valido.</p>
+                
+                <form id="enrollment-form" novalidate>
+                    <div class="form-field">
+                        <label for="userName">Nome Utente *</label>
+                        <input type="text" id="userName" name="userName" required 
+                               placeholder="Inserisci il tuo nome">
+                        <span class="error-message" id="error-userName"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="age">Eta * (dato numerico)</label>
+                        <input type="number" id="age" name="age" required 
+                               min="14" max="100" placeholder="Es. 25">
+                        <span class="hint">Minimo 14 anni, massimo 100 anni</span>
+                        <span class="error-message" id="error-age"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="courseId">Corso Scelto *</label>
+                        <select id="courseId" name="courseId" required>
+                            <option value="">Seleziona un corso...</option>
+                        </select>
+                        <span class="error-message" id="error-courseId"></span>
+                    </div>
+
+                    <div id="course-info" class="course-info-box hidden">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="selectedModules">Numero di Moduli * (dato numerico)</label>
+                        <input type="number" id="selectedModules" name="selectedModules" required 
+                               min="1" placeholder="Es. 5">
+                        <span class="hint">Scegli quanti moduli seguire (vedi limite del corso)</span>
+                        <span class="error-message" id="error-selectedModules"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            Conferma Iscrizione
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            Annulla
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="processing-section" class="processing-section hidden">
+                <div class="spinner"></div>
+                <h3>Verifica iscrizione in corso...</h3>
+                <p>Stiamo controllando che il corso sia adatto e che i moduli selezionati siano validi.</p>
+            </section>
+
+            <section id="result-section" class="result-section hidden">
+                <div id="result-content">
+                </div>
+                <button id="new-enrollment-btn" class="btn-primary">
+                    Nuova Iscrizione
+                </button>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 LearnHub - Sistema di Iscrizione Corsi v1.0</p>
+            <p>Applicativo sviluppato con TypeScript e supporto AI - Tema 27</p>
+        </footer>
+    </div>
+
+    <script type="module" src="dist/app.js"></script>
+</body>
+</html>
